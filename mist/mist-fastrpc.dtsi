@@ -1,51 +1,49 @@
+// SPDX-License-Identifier: BSD-3-Clause
 /*
- * Mist stock fastrpc.
- * Board data recovered from the working Mist Global HyperOS 4 DTB 7 and DTBO 4.
- * References are resolved against the Mist source tree by label.
+ * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
  */
-
 &glink_edge {
 	qcom,fastrpc {
-		qcom,vmids = <0x16 0x25>;
-		memory-region = <&adsp_mem_heap>;
-		label = "adsp";
-		qcom,intents = <0x64 0x40>;
-		qcom,glink-channels = "fastrpcglink-apps-dsp";
 		compatible = "qcom,fastrpc";
+		qcom,glink-channels = "fastrpcglink-apps-dsp";
+		qcom,intents = <0x64 64>;
+		label = "adsp";
+		memory-region = <&adsp_mem_heap>;
+		qcom,vmids = <22 37>;
 
 		compute-cb@1 {
-			pd-type = <0x1>;
-			dma-coherent;
-			qcom,iommu-faults = "stall-disable", "HUPCF";
-			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
-			iommus = <&apps_smmu 0x1003 0x0>;
-			label = "adsprpc-smd";
-			reg = <0x3>;
 			compatible = "qcom,fastrpc-compute-cb";
+			reg = <3>;
+			label = "adsprpc-smd";
+			iommus = <&apps_smmu 0x1003 0x0>;
+			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			pd-type = <1>;	/* ROOT_PD */
 		};
 
 		compute-cb@2 {
-			pd-type = <0x3>;
-			qcom,usershare = <0x1>;
-			qcom,nsessions = <0x4>;
-			dma-coherent;
-			qcom,iommu-faults = "stall-disable", "HUPCF";
-			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
-			iommus = <&apps_smmu 0x1004 0x0>;
-			label = "adsprpc-smd";
-			reg = <0x4>;
 			compatible = "qcom,fastrpc-compute-cb";
+			reg = <4>;
+			label = "adsprpc-smd";
+			iommus = <&apps_smmu 0x1004 0x0>;
+			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			qcom,nsessions = <4>;
+			qcom,usershare = <1>;
+			pd-type = <3>;	/* SENSORS_STATICPD */
 		};
 
 		compute-cb@3 {
-			pd-type = <0x2>;
-			dma-coherent;
-			qcom,iommu-faults = "stall-disable", "HUPCF";
-			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
-			iommus = <&apps_smmu 0x1005 0x0>;
-			label = "adsprpc-smd";
-			reg = <0x5>;
 			compatible = "qcom,fastrpc-compute-cb";
+			reg = <5>;
+			label = "adsprpc-smd";
+			iommus = <&apps_smmu 0x1005 0x0>;
+			qcom,iommu-dma-addr-pool = <0x80000000 0x78000000>;
+			qcom,iommu-faults = "stall-disable", "HUPCF";
+			dma-coherent;
+			pd-type = <2>;	/* AUDIO_STATICPD */
 		};
 	};
 };
