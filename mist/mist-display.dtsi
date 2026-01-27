@@ -1,11 +1,11 @@
+// SPDX-License-Identifier: BSD-3-Clause
 /*
- * Mist AMS699MM01 panels, display controller, DSI PHY and supporting supplies.
- * Board data recovered from the working Mist Global HyperOS 4 DTB 7 and DTBO 4.
- * References are resolved against the Mist source tree by label.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
+#include <dt-bindings/clock/qcom,sm4450-dispcc.h>
+
 &reserved_memory {
-	/* Keep the bootloader framebuffer available for the SDE splash handoff. */
 	splash_region {
 		reg = <0x0 0xb8000000 0x0 0x02b00000>;
 		label = "cont_splash_region";
@@ -23,17 +23,17 @@
 	display_panel_ibb: display_panel_ibb_stub {
 		compatible = "qcom,stub-regulator";
 		regulator-name = "display_panel_ibb";
-		regulator-min-microvolt = <0x4630c0>;
-		regulator-max-microvolt = <0x5b8d80>;
+		regulator-min-microvolt = <4600000>;
+		regulator-max-microvolt = <6000000>;
 	};
 
 	display_panel_avdd: display_gpio_regulator@0 {
 		compatible = "qti-regulator-fixed";
 		regulator-name = "display_panel_avdd";
-		regulator-min-microvolt = <0x53ec60>;
-		regulator-max-microvolt = <0x53ec60>;
-		regulator-enable-ramp-delay = <0xe9>;
-		gpio = <&tlmm 0x7f 0x0>;
+		regulator-min-microvolt = <5500000>;
+		regulator-max-microvolt = <5500000>;
+		regulator-enable-ramp-delay = <233>;
+		gpio = <&tlmm 127 0>;
 		enable-active-high;
 		regulator-boot-on;
 		proxy-supply = <&display_panel_avdd>;
@@ -45,19 +45,26 @@
 	sde_dsi: qcom,dsi-display-primary {
 		compatible = "qcom,dsi-display";
 		label = "primary";
+
 		qcom,dsi-ctrl = <&mdss_dsi0>;
 		qcom,dsi-phy = <&mdss_dsi_phy0>;
+
 		pinctrl-names = "panel_active", "panel_suspend";
 		pinctrl-0 = <&sde_dsi_active &sde_te_active>;
 		pinctrl-1 = <&sde_dsi_suspend &sde_te_suspend>;
-		qcom,platform-te-gpio = <&tlmm 0x5d 0x0>;
-		qcom,panel-te-source = <0x0>;
+
+		qcom,platform-te-gpio = <&tlmm 93 0>;
+		qcom,panel-te-source = <0>;
+
 		qcom,mdp = <&mdss_mdp>;
-		qcom,demura-panel-id = <0x122e700 0xb0>;
-		clocks = <&mdss_dsi_phy0 0x0 &mdss_dsi_phy0 0x1 &dispcc 0xa>;
+		qcom,demura-panel-id = <0x0122e700 0x000000b0>;
+		qcom,dsi-default-panel = <&dsi_p19_38_0e_0a_video_dphy>;
+
+		clocks = <&mdss_dsi_phy0 0>,
+			<&mdss_dsi_phy0 1>,
+			<&dispcc DISP_CC_MDSS_MDP_CLK>;
 		clock-names = "pll_byte_clk0", "pll_dsi_clk0",
 			"mdp_core_clk";
-		qcom,dsi-default-panel = <&dsi_p19_38_0e_0a_video_dphy>;
 	};
 
 	charge-screen {
@@ -72,58 +79,58 @@
 	};
 
 	dsi_panel_pwr_supply_amoled: dsi_panel_pwr_supply_amoled {
-		#address-cells = <0x1>;
-		#size-cells = <0x0>;
+		#address-cells = <1>;
+		#size-cells = <0>;
 
 		qcom,panel-supply-entry@4 {
-			reg = <0x4>;
+			reg = <4>;
 			qcom,supply-name = "extvdd";
-			qcom,supply-min-voltage = <0x124f80>;
-			qcom,supply-max-voltage = <0x124f80>;
-			qcom,supply-enable-load = <0xed1c>;
-			qcom,supply-disable-load = <0x50>;
-			qcom,supply-post-on-sleep = <0x0>;
-			qcom,supply-post-off-sleep = <0x2>;
+			qcom,supply-min-voltage = <1200000>;
+			qcom,supply-max-voltage = <1200000>;
+			qcom,supply-enable-load = <60700>;
+			qcom,supply-disable-load = <80>;
+			qcom,supply-post-on-sleep = <0>;
+			qcom,supply-post-off-sleep = <2>;
 		};
 
 		qcom,panel-supply-entry@3 {
-			reg = <0x3>;
+			reg = <3>;
 			qcom,supply-name = "ibb";
-			qcom,supply-min-voltage = <0x4630c0>;
-			qcom,supply-max-voltage = <0x5b8d80>;
-			qcom,supply-enable-load = <0x0>;
-			qcom,supply-disable-load = <0x0>;
-			qcom,supply-post-on-sleep = <0x14>;
+			qcom,supply-min-voltage = <4600000>;
+			qcom,supply-max-voltage = <6000000>;
+			qcom,supply-enable-load = <0>;
+			qcom,supply-disable-load = <0>;
+			qcom,supply-post-on-sleep = <20>;
 		};
 
 		qcom,panel-supply-entry@2 {
-			reg = <0x2>;
+			reg = <2>;
 			qcom,supply-name = "lab";
-			qcom,supply-min-voltage = <0x4630c0>;
-			qcom,supply-max-voltage = <0x5b8d80>;
-			qcom,supply-enable-load = <0x0>;
-			qcom,supply-disable-load = <0x0>;
+			qcom,supply-min-voltage = <4600000>;
+			qcom,supply-max-voltage = <6000000>;
+			qcom,supply-enable-load = <0>;
+			qcom,supply-disable-load = <0>;
 		};
 
 		qcom,panel-supply-entry@1 {
-			reg = <0x1>;
+			reg = <1>;
 			qcom,supply-name = "vci";
-			qcom,supply-min-voltage = <0x2dc6c0>;
-			qcom,supply-max-voltage = <0x328980>;
-			qcom,supply-enable-load = <0x2710>;
-			qcom,supply-disable-load = <0x0>;
-			qcom,supply-post-on-sleep = <0x0>;
-			qcom,supply-post-off-sleep = <0x2>;
+			qcom,supply-min-voltage = <3000000>;
+			qcom,supply-max-voltage = <3312000>;
+			qcom,supply-enable-load = <10000>;
+			qcom,supply-disable-load = <0>;
+			qcom,supply-post-on-sleep = <0>;
+			qcom,supply-post-off-sleep = <2>;
 		};
 
 		qcom,panel-supply-entry@0 {
-			reg = <0x0>;
+			reg = <0>;
 			qcom,supply-name = "vddio";
-			qcom,supply-min-voltage = <0x1b7740>;
-			qcom,supply-max-voltage = <0x1e8480>;
-			qcom,supply-enable-load = <0x30d40>;
-			qcom,supply-disable-load = <0x50>;
-			qcom,supply-post-on-sleep = <0x14>;
+			qcom,supply-min-voltage = <1800000>;
+			qcom,supply-max-voltage = <2000000>;
+			qcom,supply-enable-load = <200000>;
+			qcom,supply-disable-load = <80>;
+			qcom,supply-post-on-sleep = <20>;
 		};
 	};
 
