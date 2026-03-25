@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 #include "msm-camera.h"
 
 &tlmm {
@@ -112,7 +118,6 @@
 			drive-strength = <2>; /* 2 MA */
 		};
 	};
-
 
 	cci_sda2_active: cci_sda2_active {
 		mux {
@@ -283,7 +288,6 @@
 	};
 
 	cam_sensor_active_rst0: cam_sensor_active_rst0 {
-		/* RESET REAR */
 		mux {
 			pins = "gpio40";
 			function = "gpio";
@@ -297,7 +301,6 @@
 	};
 
 	cam_sensor_suspend_rst0: cam_sensor_suspend_rst0 {
-		/* RESET REAR */
 		mux {
 			pins = "gpio40";
 			function = "gpio";
@@ -312,7 +315,6 @@
 	};
 
 	cam_sensor_active_rst1: cam_sensor_active_rst1 {
-		/* RESET REARAUX */
 		mux {
 			pins = "gpio41";
 			function = "gpio";
@@ -326,7 +328,6 @@
 	};
 
 	cam_sensor_suspend_rst1: cam_sensor_suspend_rst1 {
-		/* RESET REARAUX */
 		mux {
 			pins = "gpio41";
 			function = "gpio";
@@ -341,7 +342,6 @@
 	};
 
 	cam_sensor_active_rst2: cam_sensor_active_rst2 {
-		/* RESET 2 */
 		mux {
 			pins = "gpio42";
 			function = "gpio";
@@ -355,7 +355,6 @@
 	};
 
 	cam_sensor_suspend_rst2: cam_sensor_suspend_rst2 {
-		/* RESET 2 */
 		mux {
 			pins = "gpio42";
 			function = "gpio";
@@ -370,7 +369,6 @@
 	};
 
 	cam_sensor_active_rst3: cam_sensor_active_rst3 {
-		/* RESET 3 */
 		mux {
 			pins = "gpio43";
 			function = "gpio";
@@ -384,7 +382,6 @@
 	};
 
 	cam_sensor_suspend_rst3: cam_sensor_suspend_rst3 {
-		/* RESET 3 */
 		mux {
 			pins = "gpio43";
 			function = "gpio";
@@ -411,7 +408,7 @@
 			drive-strength = <2>; /* 2 MA */
 			output-low;
 		};
-        };
+	};
 
 	cam_sensor_csi_mux_sel_suspend: cam_sensor_csi_mux_sel_suspend {
 		/* CSIMUX_SEL */
@@ -426,13 +423,13 @@
 			drive-strength = <2>; /* 2 MA */
 			output-low;
 		};
-        };
+	};
 };
 
 &soc {
-
 	#address-cells = <1>;
 	#size-cells = <1>;
+
 	interrupt-parent = <&intc>;
 
 	cam_req_mgr: qcom,cam-req-mgr {
@@ -448,7 +445,7 @@
 	cam_csiphy0: qcom,csiphy0@ace4000 {
 		cell-index = <0>;
 		compatible = "qcom,csiphy-v1.2.3", "qcom,csiphy";
-		reg = < 0x0ace4000 0x2000>;
+		reg = <0x0ace4000 0x2000>;
 		reg-names = "csiphy";
 		reg-cam-base = <0xe4000>;
 		interrupt-names = "CSIPHY0";
@@ -484,7 +481,7 @@
 	cam_csiphy1: qcom,csiphy1@ace6000 {
 		cell-index = <1>;
 		compatible = "qcom,csiphy-v1.2.3", "qcom,csiphy";
-		reg = <0xace6000 0x2000>;
+		reg = <0x0ace6000 0x2000>;
 		reg-names = "csiphy";
 		reg-cam-base = <0xe6000>;
 		interrupt-names = "CSIPHY1";
@@ -520,7 +517,7 @@
 	cam_csiphy2: qcom,csiphy2@ace8000 {
 		cell-index = <2>;
 		compatible = "qcom,csiphy-v1.2.3", "qcom,csiphy";
-		reg = <0xace8000 0x2000>;
+		reg = <0x0ace8000 0x2000>;
 		reg-names = "csiphy";
 		reg-cam-base = <0xe8000>;
 		interrupt-names = "CSIPHY2";
@@ -556,7 +553,7 @@
 	cam_cci0: qcom,cci0@ac15000 {
 		cell-index = <0>;
 		compatible = "qcom,cci", "simple-bus";
-		reg = <0xac15000 0x1000>;
+		reg = <0x0ac15000 0x1000>;
 		reg-names = "cci";
 		reg-cam-base = <0x15000>;
 		interrupt-names = "cci0";
@@ -574,14 +571,10 @@
 		pctrl-map-names = "m0", "m1";
 		pinctrl-names = "m0_active", "m0_suspend",
 			"m1_active", "m1_suspend";
-		pinctrl-0 = <&cci_sda0_active
-			&cci_scl0_active>;
-		pinctrl-1 = <&cci_sda0_suspend
-			&cci_scl0_suspend>;
-		pinctrl-2 = <&cci_sda1_active
-			&cci_scl1_active>;
-		pinctrl-3 = <&cci_sda1_suspend
-			&cci_scl1_suspend>;
+		pinctrl-0 = <&cci_sda0_active &cci_scl0_active>;
+		pinctrl-1 = <&cci_sda0_suspend &cci_scl0_suspend>;
+		pinctrl-2 = <&cci_sda1_active &cci_scl1_active>;
+		pinctrl-3 = <&cci_sda1_suspend &cci_scl1_suspend>;
 		status = "ok";
 
 		i2c_freq_100Khz_cci0: qcom,i2c_standard_mode {
@@ -648,7 +641,7 @@
 	cam_cci1: qcom,cci1@ac16000 {
 		cell-index = <1>;
 		compatible = "qcom,cci", "simple-bus";
-		reg = <0xac16000 0x1000>;
+		reg = <0x0ac16000 0x1000>;
 		reg-names = "cci";
 		reg-cam-base = <0x16000>;
 		interrupt-names = "cci1";
@@ -658,17 +651,15 @@
 		clock-names = "cci_1_clk_src",
 			"cci_1_clk";
 		clocks = <&camcc CAM_CC_CCI_1_CLK_SRC>,
-			<&camcc CAM_CC_CCI_1_CLK>;
+		       <&camcc CAM_CC_CCI_1_CLK>;
 		clock-rates = <37500000 0>;
 		clock-cntl-level = "lowsvs";
 		src-clock-name = "cci_1_clk_src";
 		pctrl-idx-mapping = <CCI_MASTER_0>;
 		pctrl-map-names = "m0";
 		pinctrl-names = "m0_active", "m0_suspend";
-		pinctrl-0 = <&cci_sda2_active
-			&cci_scl2_active>;
-		pinctrl-1 = <&cci_sda2_suspend
-			&cci_scl2_suspend>;
+		pinctrl-0 = <&cci_sda2_active &cci_scl2_active>;
+		pinctrl-1 = <&cci_sda2_suspend &cci_scl2_suspend>;
 		status = "ok";
 
 		i2c_freq_100Khz_cci1: qcom,i2c_standard_mode {
@@ -731,6 +722,7 @@
 			status = "ok";
 		};
 	};
+
 	cam_smmu: qcom,cam_smmu {
 		compatible = "qcom,msm-cam-smmu", "simple-bus";
 		status = "ok";
@@ -740,12 +732,13 @@
 		msm_cam_smmu_tfe {
 			compatible = "qcom,msm-cam-smmu-cb";
 			iommus = <&apps_smmu 0x8A0 0x420>,
-				<&apps_smmu 0x880 0x420>,
-				<&apps_smmu 0xCA0 0x420>,
-				<&apps_smmu 0xC80 0x420>;
+			       <&apps_smmu 0x880 0x420>,
+			       <&apps_smmu 0xCA0 0x420>,
+			       <&apps_smmu 0xC80 0x420>;
 			qcom,iommu-dma-addr-pool = <0x100000 0xffe00000>;
 			dma-coherent;
 			cam-smmu-label = "tfe";
+
 			tfe_iova_mem_map: iova-mem-map {
 				/* IO region is approximately 3.4 GB */
 				iova-mem-region-io {
@@ -771,6 +764,7 @@
 			qcom,iommu-dma-addr-pool = <0x10c00000 0xee300000>;
 			iova-region-discard = <0xe0000000 0x800000>;
 			dma-coherent;
+
 			icp_iova_mem_map: iova-mem-map {
 				iova-mem-region-shared {
 					/* Shared region is ~250MB long */
@@ -820,6 +814,7 @@
 			qcom,iommu-dma-addr-pool = <0x100000 0xffe00000>;
 			cam-smmu-label = "cre";
 			dma-coherent;
+
 			cre_iova_mem_map: iova-mem-map {
 				/* IO region is approximately 3.4 GB */
 				iova-mem-region-io {
@@ -841,6 +836,7 @@
 			qcom,iommu-dma-addr-pool = <0x100000 0xffe00000>;
 			dma-coherent;
 			multiple-client-devices;
+
 			cpas_cdm_iova_mem_map: iova-mem-map {
 				iova-mem-region-io {
 					iova-region-name = "io";
@@ -916,15 +912,15 @@
 			"cam_hf_0",
 			"cam_sf_0",
 			"cam_sf_icp";
-		interconnects = <&gem_noc MASTER_APPSS_PROC
-			        &cnoc2 SLAVE_CAMERA_CFG>,
+		interconnects =
+			<&gem_noc MASTER_APPSS_PROC
+				&cnoc2 SLAVE_CAMERA_CFG>,
 			<&mmss_noc MASTER_CAMNOC_HF
 				&mc_virt SLAVE_EBI1>,
 			<&mmss_noc MASTER_CAMNOC_SF
 				&mc_virt SLAVE_EBI1>,
 			<&mmss_noc MASTER_CAMNOC_ICP
 				&mc_virt SLAVE_EBI1>;
-
 		rpmh-bcm-info = <12 0x4 0x800 0 4>;
 		cam-ahb-num-cases = <8>;
 		cam-ahb-bw-KBps =
@@ -1183,9 +1179,9 @@
 					client-name = "cre0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
 					traffic-transaction-type =
-					        <CAM_CPAS_TRANSACTION_WRITE>;
-                                        constituent-paths =
-                                           <CAM_CPAS_PATH_DATA_CRE_WR_OUT>;
+						<CAM_CPAS_TRANSACTION_WRITE>;
+					constituent-paths =
+						<CAM_CPAS_PATH_DATA_CRE_WR_OUT>;
 					parent-node = <&level2_nrt0_wr>;
 				};
 
@@ -1287,10 +1283,10 @@
 			"tfe0_csid_clk",
 			"tfe0_cphy_rx_clk",
 			"tfe0_clk";
-                clocks =
+		clocks =
 			<&camcc CAM_CC_TFE_0_AHB_CLK>,
-                        <&camcc CAM_CC_TFE_0_CSID_CLK_SRC>,
-                        <&camcc CAM_CC_TFE_0_CSID_CLK>,
+			<&camcc CAM_CC_TFE_0_CSID_CLK_SRC>,
+			<&camcc CAM_CC_TFE_0_CSID_CLK>,
 			<&camcc CAM_CC_TFE_0_CPHY_RX_CLK>,
 			<&camcc CAM_CC_TFE_0_CLK>;
 		clock-rates =
@@ -1414,7 +1410,7 @@
 		phy-id     = <0>;
 		compatible = "qcom,cam-tpg103";
 		reg-names = "tpg0";
-		reg = <0xacf6000 0x400>;
+		reg = <0x0acf6000 0x400>;
 		reg-cam-base = <0xf6000>;
 		regulator-names = "camss";
 		camss-supply = <&cam_cc_camss_top_gdsc>;
@@ -1444,7 +1440,7 @@
 		phy-id     = <1>;
 		compatible = "qcom,cam-tpg103";
 		reg-names = "tpg1";
-		reg = <0xacf7000 0x400>;
+		reg = <0x0acf7000 0x400>;
 		reg-cam-base = <0xf7000>;
 		regulator-names = "camss";
 		camss-supply = <&cam_cc_camss_top_gdsc>;
@@ -1468,6 +1464,7 @@
 		src-clock-name = "cphy_rx_clk_src";
 		status = "ok";
 	};
+
 	icp: qcom,cam-icp {
 		compatible = "qcom,cam-icp";
 		compat-hw-name = "qcom,lx7",
@@ -1564,7 +1561,6 @@
 		cam_hw_pid = <13 12>;
 		status = "ok";
 	};
-
 
 	cam_ipe0: qcom,ipe0@ac42000 {
 		cell-index = <0>;
