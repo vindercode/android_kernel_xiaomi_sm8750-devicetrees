@@ -1,15 +1,11 @@
-/*
- * Mist stock amp.
- * Board data recovered from the working Mist Global HyperOS 4 DTB 7 and DTBO 4.
- * References are resolved against the Mist source tree by label.
- */
+// SPDX-License-Identifier: BSD-3-Clause
 
 &qupv3_se1_i2c {
 	spk_amp: fs18xx@34 {
-		status = "okay";
-		fwm-name = "frsm-spk.bin";
-		spkr-id = <0x1>;
-		reg = <0x34>;
 		compatible = "foursemi,fs1815";
+		reg = <0x34>;
+		fwm-name = "frsm-spk.bin";
+		spkr-id = <1>;
+		status = "okay";
 	};
 };
