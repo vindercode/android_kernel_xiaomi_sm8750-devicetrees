@@ -1,5 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
 &qupv3_se9_spi {
 	status = "ok";
+
 	spi_ir@1 {
 		compatible = "lc,ir-spi";
 		reg = <1>;
