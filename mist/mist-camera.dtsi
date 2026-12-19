@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/* Ravelin QRD camera companions from Xiaomi-Mist commit 48d381cfa89b. */
+
+#include <dt-bindings/clock/qcom,sm4450-gcc.h>
+#include <dt-bindings/clock/qcom,sm4450-camcc.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/interconnect/qcom,ravelin.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+
+#include "mist-camera/raveline-camera.dtsi"
+#include "mist-camera/raveline-camera-sensor-qrd.dtsi"
