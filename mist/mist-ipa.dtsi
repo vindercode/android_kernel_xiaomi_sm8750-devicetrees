@@ -1,0 +1,139 @@
+/*
+ * Mist IPA v5.1, GSI and RMNET data transport.
+ * Board data recovered from the working Mist Global HyperOS 4 DTB 7 and DTBO 4.
+ * References are resolved against the Mist source tree by label.
+ */
+
+&soc {
+	qcom,msm_gsi {
+		compatible = "qcom,msm_gsi";
+	};
+
+	qcom,rmnet-ipa {
+		qcom,ipa-napi-enable;
+		qcom,ipa-advertise-sg-support;
+		qcom,ipa-platform-type-msm;
+		qcom,rmnet-ipa-ssr;
+		compatible = "qcom,rmnet-ipa3";
+	};
+
+	qcom,ipa_fws {
+		status = "disabled";
+		qcom,pil-force-shutdown;
+		qcom,firmware-name = "ipa_fws";
+		qcom,pas-id = <0xf>;
+		compatible = "qcom,pil-tz-generic";
+	};
+
+	ipa_hw: qcom,ipa@3e00000 {
+		qcom,bus-vector-names = "MIN", "SVS2",
+			"SVS", "NOMINAL",
+			"TURBO";
+		qcom,turbo = <0x36ee80 0x0 0x36ee80 0x53ec60 0x0 0x61a80>;
+		qcom,nominal = <0x249f00 0x0 0x249f00 0x53ec60 0x0 0x61a80>;
+		qcom,svs = <0x124f80 0x0 0x124f80 0x2ab980 0x0 0x249f0>;
+		qcom,svs2 = <0x0 0x0 0x0 0x1cfde0 0x0 0x12c00>;
+		qcom,no-vote = <0x0 0x0 0x0 0x0 0x0 0x0>;
+		interconnect-names = "ipa_to_llcc", "llcc_to_ebi1",
+			"appss_to_ipa";
+		interconnects = <
+			&aggre2_noc 0x27 &gem_noc 0x234 &mc_virt 0x3 &mc_virt 0x200
+			&gem_noc 0x2 &cnoc2 0x20f
+		>;
+		qcom,interconnect,num-paths = <0x3>;
+		qcom,interconnect,num-cases = <0x5>;
+		qcom,ipa-gen-rx-cmn-temp-pool-sz-factor = <0x1>;
+		qcom,ipa-gen-rx-cmn-page-pool-sz-factor = <0x2>;
+		qcom,gfp-no-retry;
+		qcom,ipa-ulso-wa;
+		interrupts = <0x0 0x28e 0x4 0x0 0x1b0 0x4>;
+		qcom,scaling-exceptions;
+		qcom,throughput-threshold = <0x258 0x9c4 0x1388>;
+		clocks = <&rpmhcc 0xc>;
+		clock-names = "core_clk";
+		qcom,max_num_smmu_cb = <0x4>;
+		qcom,ulso-ip-id-max-windows-val = <0x7fff>;
+		qcom,ulso-ip-id-min-windows-val = <0x0>;
+		qcom,ulso-ip-id-max-linux-val = <0xffff>;
+		qcom,ulso-ip-id-min-linux-val = <0x0>;
+		qcom,ulso-supported;
+		qcom,ipa-gpi-event-rp-ddr;
+		qcom,tx-wrapper-cache-max-size = <0x190>;
+		qcom,ipa-holb-monitor-max-cnt-11ad = <0xa>;
+		qcom,ipa-holb-monitor-max-cnt-usb = <0xa>;
+		qcom,ipa-holb-monitor-max-cnt-wlan = <0xa>;
+		qcom,ipa-holb-monitor-poll-period = <0x5>;
+		qcom,rmnet-ctl-enable;
+		qcom,wan-use-skb-page;
+		qcom,non-tn-collection-on-crash;
+		qcom,testbus-collection-on-crash;
+		qcom,register-collection-on-crash;
+		qcom,tx-poll;
+		qcom,tx-napi;
+		qcom,lan-rx-napi;
+		qcom,ipa-endp-delay-wa-v2;
+		qcom,use-64-bit-dma-mask;
+		qcom,smmu-fast-map;
+		qcom,arm-smmu;
+		qcom,ipa-wdi3-over-gsi;
+		qcom,modem-cfg-emb-pipe-flt;
+		qcom,mhi-event-ring-id-limits = <0x9 0xb>;
+		qcom,use-ipa-tethering-bridge;
+		qcom,entire-ipa-block-size = <0x200000>;
+		qcom,ee = <0x0>;
+		qcom,platform-type = <0x1>;
+		qcom,ipa-hw-mode = <0x0>;
+		qcom,ipa-hw-ver = <0x17>;
+		interrupt-names = "ipa-irq", "gsi-irq";
+		qcom,ipa-cfg-offset = <0x140000>;
+		memory-regions = <&ipa_gsi_mem>;
+		firmware-names = "ipa_fws";
+		pas-ids = <0xf>;
+		reg-names = "ipa-base", "gsi-base";
+		reg = <0x3e00000 0x84000 0x3e04000 0xfc000>;
+		compatible = "qcom,ipa";
+
+		qcom,smp2p_map_ipa_1_out {
+			qcom,smem-state-names = "ipa-smp2p-out";
+			qcom,smem-states = <&smp2p_ipa_1_out 0x0>;
+			compatible = "qcom,smp2p-map-ipa-1-out";
+		};
+
+		qcom,smp2p_map_ipa_1_in {
+			interrupt-names = "ipa-smp2p-in";
+			interrupts-extended = <&smp2p_ipa_1_in 0x0 0x0>;
+			compatible = "qcom,smp2p-map-ipa-1-in";
+		};
+
+		ipa_smmu_ap: ipa_smmu_ap {
+			qcom,ipa-q6-smem-size = <0xb000>;
+			dma-coherent;
+			qcom,iommu-dma = "atomic";
+			qcom,additional-mapping = <0x146a8000 0x146a8000 0x2000>;
+			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
+			iommus = <&apps_smmu 0x4a0 0x0>;
+			compatible = "qcom,ipa-smmu-ap-cb";
+		};
+
+		ipa_smmu_wlan: ipa_smmu_wlan {
+			qcom,iommu-dma = "atomic";
+			iommus = <&apps_smmu 0x4a1 0x0>;
+			compatible = "qcom,ipa-smmu-wlan-cb";
+		};
+
+		ipa_smmu_uc: ipa_smmu_uc {
+			qcom,iommu-dma = "atomic";
+			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
+			iommus = <&apps_smmu 0x4a2 0x0>;
+			compatible = "qcom,ipa-smmu-uc-cb";
+		};
+
+		ipa_smmu_11ad: ipa_smmu_11ad {
+			qcom,iommu-group;
+			qcom,shared-cb;
+			dma-coherent;
+			iommus = <&apps_smmu 0x4a3 0x0>;
+			compatible = "qcom,ipa-smmu-11ad-cb";
+		};
+	};
+};
