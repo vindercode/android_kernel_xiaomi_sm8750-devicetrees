@@ -1,0 +1,73 @@
+/*
+ * Mist stock touch.
+ * Board data recovered from the working Mist Global HyperOS 4 DTB 7 and DTBO 4.
+ * References are resolved against the Mist source tree by label.
+ */
+
+&soc {
+	xiaomi_touch {
+		status = "okay";
+		compatible = "xiaomi-touch";
+		touch,name = "xiaomi-touch";
+	};
+};
+
+&qupv3_se1_i2c {
+	/* The inherited QRD client shares reset and IRQ with Mist SPI touch. */
+	focaltech@38 {
+		status = "disabled";
+	};
+};
+
+&qupv3_se6_spi {
+	qcom,xfer-timeout-offset = <2500>;
+
+	touch@0 {
+		compatible = "goodix,gt9916k", "goodix,brl-d",
+			"fts_ts";
+		spi-max-frequency = <0x927c00>;
+		reg = <0x0>;
+		status = "ok";
+		interrupt-parent = <&tlmm>;
+		interrupts = <0xd 0x2>;
+		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend",
+			"pmx_ts_release";
+		pinctrl-0 = <&ts_int_active &ts_reset_active>;
+		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
+		pinctrl-2 = <&ts_release>;
+		goodix,avdd-gpio = <&tlmm 0x3a 0x0>;
+		goodix,iovdd-gpio = <&tlmm 0x3b 0x0>;
+		goodix,reset-gpio = <&tlmm 0xc 0x1>;
+		goodix,irq-gpio = <&tlmm 0xd 0x2>;
+		goodix,irq-flags = <0x2>;
+		goodix,panel-max-x = <0x4380>;
+		goodix,panel-max-y = <0x95c0>;
+		goodix,panel-max-w = <0xff>;
+		panel = <
+			&dsi_p19_38_0e_0a_video_dphy
+			&dsi_p19_38_0e_0a_p11_video_dphy
+			&dsi_p19_38_0e_0a_p20_video_dphy
+			&dsi_p19_38_0e_0a_new_p10_video_dphy
+			&dsi_p19_38_0e_0a_new_p11_video_dphy
+			&dsi_p19_38_0e_0a_new_p20_video_dphy
+			&dsi_p19_38_0e_0a_mp_video_dphy
+		>;
+		focaltech,avdd-gpio = <&tlmm 0x3a 0x0>;
+		focaltech,iovdd-gpio = <&tlmm 0x3b 0x0>;
+		focaltech,reset-gpio = <&tlmm 0xc 0x1>;
+		focaltech,irq-gpio = <&tlmm 0xd 0x2>;
+		focaltech,irq-flags = <0x2>;
+		focaltech,max-touch-number = <0xa>;
+		focaltech,display-coords = <0x0 0x0 0x437 0x95b>;
+		goodix,firmware-name = "goodix_firmware.bin";
+		goodix,config-name = "goodix_cfg_group.bin";
+		mi_tp,game-mode-array = <0x1 0x0 0x0 0x0 0x0>;
+		mi_tp,active-mode-array = <0x1 0x0 0x0 0x0 0x0>;
+		mi_tp,up-threshold-array = <0x4 0x0 0x2 0x0 0x0>;
+		mi_tp,tolerance-array = <0x4 0x0 0x2 0x0 0x0>;
+		mi_tp,panel-orien-array = <0x3 0x0 0x0 0x0 0x0>;
+		mi_tp,edge-filter-array = <0x3 0x0 0x2 0x2 0x2>;
+		goodix,3rd-firmware-name = "goodix_3rd_firmware.bin";
+		goodix,3rd-config-name = "goodix_3rd_cfg_group.bin";
+	};
+};
