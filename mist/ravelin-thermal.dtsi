@@ -252,7 +252,7 @@
 	};
 };
 
-#include "ravelin-thermal-modem.dtsi"
+#include "../qcom/ravelin-thermal-modem.dtsi"
 
 &thermal_zones {
 	aoss-0 {

@@ -4,7 +4,7 @@
  */
 
 #include "ravelinp.dtsi"
-#include "ravelin-low-memory.dtsi"
+#include "../qcom/ravelin-low-memory.dtsi"
 / {
 };
 

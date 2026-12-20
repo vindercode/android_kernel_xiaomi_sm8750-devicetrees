@@ -1,5 +1,3 @@
-/* And public attribution of mist platforms */
-#include "mist-sensor.dtsi"
 #include "fingerprint.dtsi"
 
 &sdhc_1 {

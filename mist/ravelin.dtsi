@@ -353,14 +353,14 @@
 
 };
 
-#include "msm-arm-smmu-ravelin.dtsi"
-#include "ravelin-dma-heaps.dtsi"
+#include "../qcom/msm-arm-smmu-ravelin.dtsi"
+#include "../qcom/ravelin-dma-heaps.dtsi"
 #include "ravelin-reserved-memory.dtsi"
-#include "ravelin-dma-heaps.dtsi"
+#include "../qcom/ravelin-dma-heaps.dtsi"
 #include "ravelin-usb.dtsi"
-#include "ravelin-coresight.dtsi"
-#include "ravelin-debug.dtsi"
-#include "parrot-walt.dtsi"
+#include "../qcom/ravelin-coresight.dtsi"
+#include "../qcom/ravelin-debug.dtsi"
+#include "../qcom/parrot-walt.dtsi"
 
 &reserved_memory {
 	#address-cells = <2>;
@@ -2508,11 +2508,11 @@
 };
 
 #include "ravelin-pinctrl.dtsi"
-#include "diwali-gdsc.dtsi"
-#include "ipcc-test-ravelin.dtsi"
+#include "../qcom/diwali-gdsc.dtsi"
+#include "../qcom/ipcc-test-ravelin.dtsi"
 #include "ravelin-qupv3.dtsi"
 #include "ravelin-regulators.dtsi"
-#include "ravelin-pcie.dtsi"
+#include "../qcom/ravelin-pcie.dtsi"
 
 &qupv3_se7_2uart {
 	status = "ok";
@@ -2604,4 +2604,4 @@
 };
 
 #include "ravelin-thermal.dtsi"
-#include "ravelin-msm-rdbg.dtsi"
+#include "../qcom/ravelin-msm-rdbg.dtsi"

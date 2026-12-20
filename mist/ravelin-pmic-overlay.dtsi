@@ -8,8 +8,8 @@
 #include <dt-bindings/iio/qcom,spmi-adc7-pm6450.h>
 #include <dt-bindings/gpio/gpio.h>
 
-#include "pmk8350.dtsi"
-#include "pm6450.dtsi"
+#include "../qcom/pmk8350.dtsi"
+#include "../qcom/pm6450.dtsi"
 
 &soc {
 	reboot_reason {

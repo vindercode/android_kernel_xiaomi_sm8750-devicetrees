@@ -5,7 +5,7 @@
 
 #include "ravelin-pmic-overlay.dtsi"
 #include "ravelin-pm7250b.dtsi"
-#include "ravelin-thermal-overlay.dtsi"
+#include "../qcom/ravelin-thermal-overlay.dtsi"
 #include "mist-sensor.dtsi"
 #include "mist-tms-nfc.dtsi"
 
