@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
+DTC_INCLUDE += $(srctree)/../sm8750-modules/qcom/opensource/audio-kernel/include
+
 dtb-y := \
 	parrot-4gb.dtb \
 	parrot-sg.dtb \
