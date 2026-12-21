@@ -1,24 +1,24 @@
-&tlmm {
-	rfcable_control: rfcable_control {
-		mux {
-			pins = "gpio97";
-			function = "gpio";
-		};
-		config {
-			pins = "gpio97";
-			drive-strength = <2>;
-			input-enable;
-			bias-pull-up;
-		};
-	};
-};
+// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-FileCopyrightText: The LineageOS Project
+
+#include <dt-bindings/gpio/gpio.h>
 
 &soc {
 	rfcable_detect {
 		compatible = "lxcom,rfcable-detect";
+		pinctrl-0 = <&rfcable_control>;
+		pinctrl-names = "rf_luxcable_det";
 		label = "lx_rfcable";
 		target-gpio = <&tlmm 97 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "rf_luxcable_det";
-		pinctrl-0 = <&rfcable_control>;
+	};
+};
+
+&tlmm {
+	rfcable_control: rf-cable-detect-state {
+		pins = "gpio97";
+		function = "gpio";
+		bias-pull-up;
+		drive-strength = <2>;
+		input-enable;
 	};
 };
