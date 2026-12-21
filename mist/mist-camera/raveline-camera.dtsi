@@ -922,9 +922,11 @@
 			<&mmss_noc MASTER_CAMNOC_ICP
 				&mc_virt SLAVE_EBI1>;
 		rpmh-bcm-info = <12 0x4 0x800 0 4>;
-		cam-ahb-num-cases = <8>;
+		/* CAM_LOWSVS_D1_VOTE shares the Low SVS bandwidth. */
+		cam-ahb-num-cases = <9>;
 		cam-ahb-bw-KBps =
-			<0 0>, <0 133320>, <0 150000>, <0 150000>,<0 150000>,
+			<0 0>, <0 133320>,
+			<0 150000>, <0 150000>, <0 150000>, <0 150000>,
 			<0 300000>, <0 300000>, <0 300000>;
 		vdd-corners = <RPMH_REGULATOR_LEVEL_RETENTION
 			RPMH_REGULATOR_LEVEL_MIN_SVS
