@@ -38,6 +38,15 @@
 
 #include "audio/ravelin-audio.dtsi"
 
+&tx_macro {
+	qcom,tx-dmic-clk-div-factor = <4 4 4 4>;
+};
+
+&va_macro {
+	qcom,va-dmic-clk-div-factor = <16 16 16 16>;
+	qcom,va-dmic-override-clk-div-factor = <4 4 4 4>;
+};
+
 &soc {
 	frsm_amp: frsm_amp {
 		compatible = "foursemi,frsm-amp";
