@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: VinderCode
 
 DTC_INCLUDE += $(srctree)/../sm8750-modules/qcom/opensource/audio-kernel/include
 
